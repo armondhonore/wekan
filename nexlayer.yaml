@@ -1,0 +1,24 @@
+application:
+  name: wekan
+  pods:
+  - name: app
+    image: ghcr.io/wekan/wekan:latest
+    path: /
+    servicePorts:
+    - 8080
+    vars:
+      MONGO_URL: "mongodb://mongo.pod:27017/wekan"
+      ROOT_URL: "https://relaxed-weasel-wekan.cloud.nexlayer.ai"
+      PORT: "8080"
+    volumes:
+    - name: wekan-data
+      mountPath: /data/db
+      size: 5Gi
+  - name: mongo
+    image: mongo:5
+    servicePorts:
+    - 27017
+    volumes:
+    - name: wekan-mongo
+      mountPath: /data/db
+      size: 5Gi
