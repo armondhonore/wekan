@@ -15,7 +15,7 @@ application:
       mountPath: /data/db
       size: 5Gi
   - name: mongo
-    image: mongo:5
+    image: mirror.gcr.io/library/mongo:5
     servicePorts:
     - 27017
     volumes:
